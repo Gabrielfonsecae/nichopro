@@ -7,7 +7,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { PromptCard } from "@/components/dashboard/prompt-card";
 import { PromptDetail } from "@/components/dashboard/prompt-detail";
 import { PromptEditor } from "@/components/dashboard/prompt-editor";
@@ -57,6 +57,7 @@ export function PromptLibrary({
   const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
   const [editingPrompt, setEditingPrompt] = useState<Prompt | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const libraryTopRef = useRef<HTMLElement>(null);
 
   const visibleSubniches = useMemo(
     () =>
@@ -116,6 +117,11 @@ export function PromptLibrary({
   );
   const selectedNiche = niches.find((niche) => niche.id === activeNicheId);
 
+  function goToPage(page: number) {
+    setCurrentPage(page);
+    libraryTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function chooseNiche(nicheId: string) {
     setActiveNicheId(nicheId);
     setActiveSubnicheId("all");
@@ -166,7 +172,7 @@ export function PromptLibrary({
         </div>
       </section>
 
-      <section className="mt-7">
+      <section ref={libraryTopRef} className="mt-7 scroll-mt-4">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
@@ -295,7 +301,7 @@ export function PromptLibrary({
             <button
               type="button"
               disabled={displayPage === 1}
-              onClick={() => setCurrentPage(displayPage - 1)}
+              onClick={() => goToPage(displayPage - 1)}
               className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
             >
               <ChevronLeft size={15} /> Anterior
@@ -306,7 +312,7 @@ export function PromptLibrary({
             <button
               type="button"
               disabled={displayPage === pageCount}
-              onClick={() => setCurrentPage(displayPage + 1)}
+              onClick={() => goToPage(displayPage + 1)}
               className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
             >
               Próxima <ChevronRight size={15} />
