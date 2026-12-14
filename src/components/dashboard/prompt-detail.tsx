@@ -71,27 +71,41 @@ export function PromptDetail({ prompt, isFavorite, onClose, onToggleFavorite }: 
             <Heart size={15} fill={isFavorite ? "currentColor" : "none"} />
             {isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
           </button>
-          <div className="mt-5 rounded-2xl border border-[#eee7f5] bg-[#faf8fc] p-4">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#8a55d4]">
-              Prompt completo
-            </p>
-            <p className="whitespace-pre-wrap text-sm leading-6 text-[#4c4356]">
-              {prompt.prompt_text}
-            </p>
+          <div className="mt-5 rounded-2xl border border-[#eee7f5] bg-[#faf8fc] px-4 pb-4">
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center gap-2 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-[#7133bd] [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Ver prompt completo</span>
+                <span className="hidden group-open:inline">Ocultar prompt</span>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto size-2 rotate-45 border-b-2 border-r-2 border-current transition-transform group-open:rotate-[225deg]"
+                />
+              </summary>
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Texto do prompt"
+                className="mb-3 max-h-40 overflow-y-auto overscroll-contain border-t border-[#e3dcec] py-3 pr-2"
+              >
+                <p className="whitespace-pre-wrap text-sm leading-6 text-[#4c4356]">
+                  {prompt.prompt_text}
+                </p>
+              </div>
+            </details>
+            {copyError && (
+              <p role="alert" className="mb-3 text-xs text-rose-700">
+                {copyError}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={copyPrompt}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] text-sm font-bold text-white transition hover:opacity-95"
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Prompt copiado!" : "Copiar prompt"}
+            </button>
           </div>
-          {copyError && (
-            <p role="alert" className="mt-3 text-xs text-rose-700">
-              {copyError}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={copyPrompt}
-            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] text-sm font-bold text-white transition hover:opacity-95"
-          >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            {copied ? "Prompt copiado!" : "Copiar prompt"}
-          </button>
         </div>
       </section>
     </div>
