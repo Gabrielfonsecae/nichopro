@@ -104,12 +104,15 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4" aria-hidden>
-            {niches.slice(0, 4).map((niche, index) => (
+          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4">
+            <div className="np-float" style={{ ["--r" as string]: "-2deg" }}>
+              <AntesDepois compacto />
+            </div>
+            {niches.slice(1, 4).map((niche, index) => (
               <div
                 key={niche.name}
-                className={`np-float overflow-hidden rounded-3xl border border-white/15 shadow-2xl shadow-black/40 ${index % 2 ? "mt-10" : ""}`}
-                style={{ ["--r" as string]: index % 2 ? "2deg" : "-2deg", animationDelay: `${index * 0.9}s` }}
+                className={`np-float overflow-hidden rounded-3xl border border-white/15 shadow-2xl shadow-black/40 ${index % 2 === 0 ? "mt-10" : ""}`}
+                style={{ ["--r" as string]: index % 2 === 0 ? "2deg" : "-2deg", animationDelay: `${(index + 1) * 0.9}s` }}
               >
                 <div className="aspect-[4/5] bg-cover bg-center" style={{ backgroundImage: `url("${niche.image}")` }} />
               </div>
