@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NichoPro | Acesse sua conta",
-  description: "Entre na sua conta NichoPro e encontre prompts para o seu negócio.",
+  title: "NichoPro | Sua foto. Design nível agência.",
+  description: "630 prompts prontos por nicho para transformar a foto do seu produto em design nível agência.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
