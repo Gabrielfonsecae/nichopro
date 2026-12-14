@@ -24,7 +24,7 @@ export function PromptCard({
 }: PromptCardProps) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-[#ece6f0] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-950/5">
-      <div className="relative aspect-[1.42] overflow-hidden">
+      <div className="relative aspect-[4/5] overflow-hidden">
         <button
           type="button"
           onClick={onOpen}

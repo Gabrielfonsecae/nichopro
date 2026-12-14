@@ -40,7 +40,7 @@ export function PromptDetail({ prompt, isFavorite, onClose, onToggleFavorite }: 
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
       >
         <div
-          className="relative h-52 bg-cover bg-center sm:h-64"
+          className="relative mx-auto aspect-[4/5] w-[min(100%,52vh)] rounded-b-3xl bg-cover bg-center"
           style={{
             backgroundImage: `linear-gradient(180deg,transparent,rgba(20,12,27,.65)),url("${prompt.image_url}")`,
           }}
