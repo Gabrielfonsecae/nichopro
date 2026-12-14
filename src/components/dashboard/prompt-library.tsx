@@ -29,6 +29,42 @@ type PromptLibraryProps = {
   onToggleFavorite: (promptId: string) => void;
 };
 
+
+function FilterChips({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div>
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#81788a]">{label}</p>
+      <div className="mt-1.5 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={value === option.value}
+            onClick={() => onChange(option.value)}
+            className={`h-9 shrink-0 rounded-full px-4 text-xs font-bold transition ${
+              value === option.value
+                ? "bg-[#7133bd] text-white"
+                : "border border-[#e7e2eb] bg-white text-[#5b5065] hover:border-[#c9a8ef]"
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function PromptLibrary({
   niches,
   subniches,
@@ -116,6 +152,23 @@ export function PromptLibrary({
     displayPage * pageSize,
   );
   const selectedNiche = niches.find((niche) => niche.id === activeNicheId);
+  const showNicheHome =
+    !favoritesOnly && activeNicheId === "all" && !query.trim();
+  const showSpecialtyHome =
+    !favoritesOnly &&
+    activeNicheId !== "all" &&
+    activeSubnicheId === "all" &&
+    !query.trim();
+  const nicheCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const prompt of prompts) {
+      const subniche = subniches.find((item) => item.id === prompt.subniche_id);
+      if (subniche) {
+        counts.set(subniche.niche_id, (counts.get(subniche.niche_id) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [prompts, subniches]);
 
   function goToPage(page: number) {
     setCurrentPage(page);
@@ -179,7 +232,7 @@ export function PromptLibrary({
               {favoritesOnly ? "Coleção pessoal" : selectedNiche?.name ?? "Todos os nichos"}
             </p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#21182d]">
-              {favoritesOnly ? "Favoritos" : "Prompts disponíveis"}
+              {favoritesOnly ? "Favoritos" : showNicheHome ? "Escolha seu nicho" : showSpecialtyHome ? "Escolha a especialidade" : "Prompts disponíveis"}
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -198,40 +251,34 @@ export function PromptLibrary({
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#81788a]">
-            Nicho
-            <select
-              value={activeNicheId}
-              onChange={(event) => chooseNiche(event.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#9c60e9]"
-            >
-              <option value="all">Todos os nichos</option>
-              {niches.map((niche) => (
-                <option key={niche.id} value={niche.id}>
-                  {niche.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#81788a]">
-            Especialidade
-            <select
+        <div className="grid gap-4">
+          <FilterChips
+            label="Nicho"
+            value={activeNicheId}
+            onChange={chooseNiche}
+            options={[
+              { value: "all", label: "Todos" },
+              ...niches.map((niche) => ({ value: niche.id, label: niche.name })),
+            ]}
+          />
+          {activeNicheId !== "all" && (
+            <FilterChips
+              label="Especialidade"
               value={activeSubnicheId}
-              onChange={(event) => {
-                setActiveSubnicheId(event.target.value);
+              onChange={(value) => {
+                setActiveSubnicheId(value);
                 setCurrentPage(1);
               }}
-              className="mt-1.5 h-10 w-full rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#9c60e9]"
-            >
-              <option value="all">Todas as especialidades</option>
-              {visibleSubniches.map((subniche) => (
-                <option key={subniche.id} value={subniche.id}>
-                  {subniche.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { value: "all", label: "Todas" },
+                ...visibleSubniches.map((subniche) => ({
+                  value: subniche.id,
+                  label: subniche.name,
+                })),
+              ]}
+            />
+          )}
+          {!showNicheHome && !showSpecialtyHome && (
           <label className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#81788a]">
             Categoria
             <select
@@ -240,7 +287,7 @@ export function PromptLibrary({
                 setActiveCategory(event.target.value);
                 setCurrentPage(1);
               }}
-              className="mt-1.5 h-10 w-full rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#9c60e9]"
+              className="mt-1.5 h-10 w-full max-w-xs rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#9c60e9]"
             >
               <option value="all">Todas as categorias</option>
               {categories.map((category) => (
@@ -250,9 +297,102 @@ export function PromptLibrary({
               ))}
             </select>
           </label>
+          )}
         </div>
 
-        {pagePrompts.length > 0 ? (
+        {showNicheHome ? (
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {niches.map((niche) => {
+              const specialties = subniches.filter(
+                (subniche) => subniche.niche_id === niche.id,
+              );
+              const count = nicheCounts.get(niche.id) ?? 0;
+              const collage = specialties
+                .map(
+                  (subniche) =>
+                    prompts.find((prompt) => prompt.subniche_id === subniche.id)
+                      ?.image_url,
+                )
+                .filter(Boolean) as string[];
+              return (
+                <button
+                  key={niche.id}
+                  type="button"
+                  onClick={() => chooseNiche(niche.id)}
+                  className="group relative min-h-56 overflow-hidden rounded-3xl bg-[#24152f] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  {collage.length > 0 ? (
+                    <span aria-hidden="true" className="absolute inset-0 flex">
+                      {collage.map((image, index) => (
+                        <span
+                          key={index}
+                          className="h-full flex-1 bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                          style={{
+                            backgroundImage: `url("${image}")`,
+                            borderLeft: index > 0 ? "2px solid rgba(255,255,255,.85)" : undefined,
+                          }}
+                        />
+                      ))}
+                    </span>
+                  ) : (
+                    niche.cover_image_url && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-cover bg-center"
+                        style={{ backgroundImage: `url("${niche.cover_image_url}")` }}
+                      />
+                    )
+                  )}
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#150c20]/95 via-[#150c20]/35 to-transparent" />
+                  <span className="relative flex min-h-56 flex-col justify-end p-6">
+                    <span className="text-2xl font-black tracking-tight">{niche.name}</span>
+                    <span className="mt-1.5 text-sm text-white/85">
+                      {specialties.map((subniche) => subniche.name).join(" · ")}
+                    </span>
+                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#ff7a1a] px-4 py-2 text-xs font-black text-[#2a1400]">
+                      {count} prompts <ChevronRight size={14} />
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : showSpecialtyHome ? (
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {visibleSubniches.map((subniche) => {
+              const specialtyPrompts = prompts.filter(
+                (prompt) => prompt.subniche_id === subniche.id,
+              );
+              const cover = specialtyPrompts[0]?.image_url;
+              return (
+                <button
+                  key={subniche.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveSubnicheId(subniche.id);
+                    setCurrentPage(1);
+                  }}
+                  className="group relative min-h-48 overflow-hidden rounded-3xl bg-[#24152f] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  {cover && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                      style={{ backgroundImage: `url("${cover}")` }}
+                    />
+                  )}
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#150c20]/95 via-[#150c20]/30 to-transparent" />
+                  <span className="relative flex min-h-48 flex-col justify-end p-6">
+                    <span className="text-2xl font-black tracking-tight">{subniche.name}</span>
+                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#ff7a1a] px-4 py-2 text-xs font-black text-[#2a1400]">
+                      {specialtyPrompts.length} prompts <ChevronRight size={14} />
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : pagePrompts.length > 0 ? (
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {pagePrompts.map((prompt) => {
               const subniche = subniches.find((item) => item.id === prompt.subniche_id);
@@ -293,7 +433,7 @@ export function PromptLibrary({
           </div>
         )}
 
-        {pageCount > 1 && (
+        {!showNicheHome && !showSpecialtyHome && pageCount > 1 && (
           <nav
             aria-label="Paginação de prompts"
             className="mt-6 flex items-center justify-center gap-3"
@@ -306,9 +446,43 @@ export function PromptLibrary({
             >
               <ChevronLeft size={15} /> Anterior
             </button>
-            <span className="text-xs text-[#81788a]" aria-live="polite">
-              Página {displayPage} de {pageCount}
-            </span>
+            <div className="flex items-center gap-1.5" aria-live="polite">
+              {Array.from({ length: pageCount }, (_, index) => index + 1)
+                .filter(
+                  (page) =>
+                    page === 1 ||
+                    page === pageCount ||
+                    Math.abs(page - displayPage) <= 1,
+                )
+                .reduce<(number | "…")[]>((pages, page, index, list) => {
+                  if (index > 0 && page - (list[index - 1] as number) > 1) {
+                    pages.push("…");
+                  }
+                  pages.push(page);
+                  return pages;
+                }, [])
+                .map((page, index) =>
+                  page === "…" ? (
+                    <span key={`gap-${index}`} className="px-1 text-xs text-[#81788a]">
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={page}
+                      type="button"
+                      aria-current={page === displayPage ? "page" : undefined}
+                      onClick={() => goToPage(page)}
+                      className={`grid size-9 place-items-center rounded-lg text-xs font-bold transition ${
+                        page === displayPage
+                          ? "bg-[#7133bd] text-white"
+                          : "border border-[#e7e2eb] bg-white text-[#5b5065] hover:border-[#c9a8ef]"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+            </div>
             <button
               type="button"
               disabled={displayPage === pageCount}

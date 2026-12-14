@@ -31,3 +31,27 @@ input {
   background: #e7d8ff;
   color: #38146d;
 }
+
+@keyframes plano-entra {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.plano-animado { animation: plano-entra 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .plano-animado { animation: none; }
+}
+
+@keyframes selo-pop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.0); filter: brightness(1); }
+  18% { transform: scale(1.22) rotate(-2deg); box-shadow: 0 0 18px 4px rgba(52, 211, 153, 0.75); filter: brightness(1.35); }
+  36% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.0); filter: brightness(1); }
+  54% { transform: scale(1.16) rotate(2deg); box-shadow: 0 0 16px 4px rgba(52, 211, 153, 0.65); filter: brightness(1.3); }
+  72%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.0); filter: brightness(1); }
+}
+.selo-brilha {
+  display: inline-block;
+  animation: selo-pop 2.4s ease-in-out 0.5s 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selo-brilha { animation: none; }
+}

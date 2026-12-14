@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, Heart, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Prompt } from "@/lib/dashboard/types";
 
 type PromptDetailProps = {
@@ -14,6 +14,14 @@ type PromptDetailProps = {
 export function PromptDetail({ prompt, isFavorite, onClose, onToggleFavorite }: PromptDetailProps) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   async function copyPrompt() {
     try {

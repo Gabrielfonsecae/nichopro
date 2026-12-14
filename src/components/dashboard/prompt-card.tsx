@@ -1,6 +1,7 @@
 "use client";
 
-import { Copy, Heart, Pencil, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Heart, Pencil, Sparkles } from "lucide-react";
 import type { Prompt } from "@/lib/dashboard/types";
 
 type PromptCardProps = {
@@ -22,6 +23,21 @@ export function PromptCard({
   onEdit,
   onToggleFavorite,
 }: PromptCardProps) {
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(prompt.prompt_text);
+      setCopied(true);
+      setCopyError(false);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 2500);
+    }
+  }
+
   return (
     <article className="group overflow-hidden rounded-2xl border border-[#ece6f0] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-950/5">
       <div className="relative aspect-[4/5] overflow-hidden">
@@ -67,10 +83,18 @@ export function PromptCard({
         <div className="mt-3 flex gap-2">
           <button
             type="button"
-            onClick={onOpen}
-            className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#e7d5f8] text-xs font-bold text-[#7133bd] transition hover:bg-[#f8f2ff]"
+            onClick={handleCopy}
+            aria-live="polite"
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition ${
+              copied
+                ? "bg-emerald-500 text-white"
+                : copyError
+                  ? "bg-red-500 text-white"
+                  : "bg-[#7133bd] text-white hover:bg-[#5f27a3]"
+            }`}
           >
-            <Copy size={14} /> Ver prompt
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+            {copied ? "Prompt copiado!" : copyError ? "Tente de novo" : "Copiar prompt"}
           </button>
           {isAdmin && (
             <button

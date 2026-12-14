@@ -318,10 +318,24 @@ export function DashboardScreen() {
 
   if (loading) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5fa]">
-        <div className="flex items-center gap-3 text-sm text-[#81788a]">
-          <span className="size-7 animate-spin rounded-full border-[3px] border-[#e9dcf8] border-t-[#7936c5]" />
-          Abrindo sua biblioteca...
+      <main className="min-h-screen bg-[#f7f5fa] px-5 py-8" aria-busy="true">
+        <div className="mx-auto w-full max-w-7xl">
+          <p className="text-sm font-semibold text-[#81788a]">Abrindo sua biblioteca...</p>
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div
+                key={index}
+                className="animate-pulse overflow-hidden rounded-2xl border border-[#ece6f0] bg-white"
+              >
+                <div className="aspect-[4/5] bg-[#e9e2f2]" />
+                <div className="space-y-2.5 p-4">
+                  <div className="h-3.5 w-3/4 rounded bg-[#e9e2f2]" />
+                  <div className="h-3 w-full rounded bg-[#f0eaf6]" />
+                  <div className="h-9 w-full rounded-lg bg-[#e9e2f2]" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </main>
     );

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { landingImages } from "./landing-images";
+import { landingImages, seasonalImages } from "./landing-images";
+import { ProvaSocial } from "@/components/prova-social";
+import { AntesDepois } from "@/components/antes-depois";
 
-// TODO: trocar pelo link de checkout da Kiwify quando o produto for criado.
-const CHECKOUT_URL = "/entrar";
 
 const niches = [
   { name: "Hamburgueria", count: 138, image: landingImages.hamburgueria },
@@ -78,7 +78,7 @@ export default function Home() {
               Biblioteca de prompts profissionais por nicho. Você copia o comando, cola na IA da sua preferência junto com a foto do seu produto — e recebe o anúncio pronto, sem contratar designer e sem saber design.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#planos" className="inline-flex h-13 items-center rounded-2xl bg-[#ff7a1a] px-7 py-3.5 text-base font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">
+              <Link href="/assinar" className="inline-flex h-13 items-center rounded-2xl bg-[#ff7a1a] px-7 py-3.5 text-base font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">
                 Quero acessar a biblioteca
               </Link>
               <a href="#exemplos" className="inline-flex items-center rounded-2xl border border-white/25 px-7 py-3.5 text-base font-bold transition hover:bg-white/10">
@@ -136,6 +136,20 @@ export default function Home() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span className="rounded-full bg-[#ff7a1a]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#ffb27a]">Antes e depois real</span>
+            <h2 className="mt-5 text-3xl font-black tracking-tight sm:text-4xl">A mesma foto. Outro nível de anúncio.</h2>
+            <p className="mt-4 max-w-lg leading-7 text-white/70">
+              Essa arte saiu de um prompt da biblioteca, usando só a foto original do hambúrguer — sem designer, sem Photoshop. Arraste para comparar: o produto continua o mesmo, o design é que muda tudo.
+            </p>
+            <Link href="/assinar" className="mt-7 inline-flex rounded-2xl bg-[#ff7a1a] px-7 py-3.5 font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">Quero esse resultado</Link>
+          </div>
+          <AntesDepois />
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-3xl font-black tracking-tight">Novidades toda semana</h2>
@@ -145,14 +159,21 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { date: "Natal", text: "Artes natalinas prontas antes da data chegar" },
-            { date: "Ano Novo", text: "Campanhas de virada para o seu nicho" },
-            { date: "Carnaval", text: "Comandos de folia e promoções de verão" },
-            { date: "Dia das Mães", text: "Coleções emocionais que vendem presente" },
+            { date: "Natal", text: "Artes natalinas prontas antes da data chegar", image: seasonalImages.natal },
+            { date: "Ano Novo", text: "Campanhas de virada para o seu nicho", image: seasonalImages.anoNovo },
+            { date: "Carnaval", text: "Comandos de folia e promoções de verão", image: seasonalImages.carnaval },
+            { date: "Dia das Mães", text: "Coleções emocionais que vendem presente", image: seasonalImages.diaDasMaes },
           ].map((item) => (
-            <article key={item.date} className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-              <h3 className="text-lg font-extrabold">{item.date}</h3>
-              <p className="mt-2 text-sm leading-6 text-white/65">{item.text}</p>
+            <article
+              key={item.date}
+              className="relative min-h-44 overflow-hidden rounded-3xl border border-white/10 bg-cover bg-center p-5"
+              style={{ backgroundImage: `url("${item.image}")` }}
+            >
+              <span className="absolute inset-0 bg-gradient-to-t from-[#150c20]/95 via-[#150c20]/45 to-transparent" />
+              <span className="relative flex min-h-32 flex-col justify-end">
+                <h3 className="text-lg font-extrabold">{item.date}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-white/80">{item.text}</p>
+              </span>
             </article>
           ))}
         </div>
@@ -214,7 +235,7 @@ export default function Home() {
               <li>✓ Coleções de datas comemorativas</li>
               <li>✓ Cancele quando quiser</li>
             </ul>
-            <Link href={CHECKOUT_URL} className="mt-8 flex justify-center rounded-2xl border border-white/20 px-6 py-3.5 font-extrabold transition hover:bg-white/10">Assinar o mensal</Link>
+            <Link href="/assinar?plano=mensal" className="mt-8 flex justify-center rounded-2xl border border-white/20 px-6 py-3.5 font-extrabold transition hover:bg-white/10">Assinar o mensal</Link>
           </article>
           <article className="relative rounded-3xl border border-[#ff7a1a]/50 bg-gradient-to-br from-[#ff7a1a]/15 to-white/[0.04] p-7">
             <span className="absolute -top-3 right-6 rounded-full bg-[#ff7a1a] px-3 py-1 text-xs font-extrabold text-[#2a1400]">Mais escolhido</span>
@@ -228,7 +249,7 @@ export default function Home() {
               <li>✓ Todas as coleções do ano: Natal, Carnaval, Dia das Mães…</li>
               <li>✓ Cancele quando quiser</li>
             </ul>
-            <Link href={CHECKOUT_URL} className="mt-8 flex justify-center rounded-2xl bg-[#ff7a1a] px-6 py-3.5 font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">Assinar o anual</Link>
+            <Link href="/assinar?plano=anual" className="mt-8 flex justify-center rounded-2xl bg-[#ff7a1a] px-6 py-3.5 font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">Assinar o anual</Link>
           </article>
         </div>
         <p className="mt-6 text-center text-sm text-white/50">Pagamento no Pix ou cartão · Acesso liberado na hora · 7 dias de garantia</p>
@@ -238,7 +259,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-7xl px-5 py-16 text-center sm:px-8 lg:py-20">
           <h2 className="mx-auto max-w-2xl text-3xl font-black tracking-tight sm:text-5xl">Seu próximo anúncio já está a um comando de distância.</h2>
           <p className="mx-auto mt-4 max-w-xl text-white/70">Entre na biblioteca, escolha o comando do seu nicho e gere hoje mesmo.</p>
-          <Link href="#planos" className="mt-8 inline-flex rounded-2xl bg-[#ff7a1a] px-8 py-4 text-base font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">
+          <Link href="/assinar" className="mt-8 inline-flex rounded-2xl bg-[#ff7a1a] px-8 py-4 text-base font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">
             Quero acessar a biblioteca
           </Link>
         </div>
@@ -280,6 +301,7 @@ export default function Home() {
         </div>
         <div className="border-t border-white/10 py-5 text-center text-xs text-white/45">NichoPro — Sua foto. Design nível agência.</div>
       </footer>
+      <ProvaSocial />
     </main>
   );
 }
