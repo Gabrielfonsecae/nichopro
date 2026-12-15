@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { antesDepoisBurger, antesDepoisDouble } from "@/app/landing-images";
+import { antesDepoisBurger, antesDepoisDouble, antesDepoisMolho } from "@/app/landing-images";
 
 const exemplos = [
   { ...antesDepoisBurger, nome: "Hambúrguer clássico" },
   { ...antesDepoisDouble, nome: "Double burger" },
+  { ...antesDepoisMolho, nome: "Molho que ultrapassa a tela" },
 ];
 
 function Comparador({ antes, depois, nome, compacto }: { antes: string; depois: string; nome: string; compacto?: boolean }) {
