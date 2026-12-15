@@ -2,6 +2,7 @@ import Link from "next/link";
 import { landingImages, seasonalImages } from "./landing-images";
 import { ProvaSocial } from "@/components/prova-social";
 import { AntesDepois } from "@/components/antes-depois";
+import { CarrosselExemplos } from "@/components/carrossel-exemplos";
 
 
 const niches = [
@@ -126,16 +127,7 @@ export default function Home() {
           <h2 className="text-3xl font-black tracking-tight">Designs que nascem de uma foto</h2>
           <p className="mt-2 max-w-2xl text-white/65">Cada arte abaixo saiu de um comando da biblioteca, usando só a foto do produto.</p>
         </div>
-        <div className="mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
-          <div className="np-marquee flex w-max gap-4 pr-4">
-            {[...niches, ...niches].map((niche, index) => (
-              <figure key={`${niche.name}-${index}`} className="w-52 shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-white/5 sm:w-60">
-                <div role="img" aria-label={`Exemplo de design para ${niche.name}`} className="aspect-[4/5] bg-cover bg-center" style={{ backgroundImage: `url("${niche.image}")` }} />
-                <figcaption className="p-3.5 text-sm font-bold">{niche.name}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+        <CarrosselExemplos items={niches} />
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
