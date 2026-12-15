@@ -32,6 +32,7 @@ export function DashboardScreen() {
   const setAuthUser = useAuthStore((state) => state.setUser);
   const [supabase] = useState(() => getSupabaseClient());
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [accessExpired, setAccessExpired] = useState(false);
   const [niches, setNiches] = useState<Niche[]>([]);
   const [subniches, setSubniches] = useState<Subniche[]>([]);
   const [prompts, setPrompts] = useState<Prompt[]>([]);
@@ -64,11 +65,22 @@ export function DashboardScreen() {
     }
 
     setAuthUser(toAuthUser(session.user));
-    const { data: currentProfile, error: profileError } = await supabase
+    // access_until vem da migração do webhook da Kiwify; se ela ainda não
+    // foi aplicada, lê o perfil sem a coluna em vez de travar o login.
+    let { data: currentProfile, error: profileError } = await supabase
       .from("profiles")
-      .select("id, full_name, role, access_status, payment_status, created_at")
+      .select(
+        "id, full_name, role, access_status, payment_status, access_until, created_at",
+      )
       .eq("id", session.user.id)
       .maybeSingle();
+    if (profileError) {
+      ({ data: currentProfile, error: profileError } = await supabase
+        .from("profiles")
+        .select("id, full_name, role, access_status, payment_status, created_at")
+        .eq("id", session.user.id)
+        .maybeSingle());
+    }
 
     if (profileError || !currentProfile) {
       setError(
@@ -81,10 +93,16 @@ export function DashboardScreen() {
     }
 
     setProfile(currentProfile as Profile);
+    const accessExpired =
+      "access_until" in currentProfile &&
+      currentProfile.access_until !== null &&
+      new Date(currentProfile.access_until).getTime() <= Date.now();
+    setAccessExpired(accessExpired);
     if (
       currentProfile.role !== "admin" &&
       (currentProfile.access_status !== "approved" ||
-        currentProfile.payment_status !== "paid")
+        currentProfile.payment_status !== "paid" ||
+        accessExpired)
     ) {
       setNiches([]);
       setSubniches([]);
@@ -379,7 +397,9 @@ export function DashboardScreen() {
   const role = profile.role as UserRole;
   const accessBlocked =
     role !== "admin" &&
-    (profile.access_status !== "approved" || profile.payment_status !== "paid");
+    (profile.access_status !== "approved" ||
+      profile.payment_status !== "paid" ||
+      accessExpired);
   const authUser = useAuthStore.getState().user;
   const user = {
     id: profile.id,

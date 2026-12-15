@@ -8,6 +8,7 @@ export type Profile = {
   role: UserRole;
   access_status: AccessStatus;
   payment_status: PaymentStatus;
+  access_until?: string | null;
   avatar_url?: string;
   created_at: string;
 };
