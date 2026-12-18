@@ -21,10 +21,10 @@ export function AccessGate({
 
   return (
     <div className="mx-auto max-w-2xl rounded-3xl border border-[#eee7f5] bg-white p-7 text-center shadow-sm sm:p-10">
-      <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#f3eaff] text-[#7936c5]">
+      <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#fff1e2] text-[#ff7a1a]">
         <Icon size={26} />
       </span>
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#8a55d4]">
+      <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#e8660d]">
         Acesso à biblioteca
       </p>
       <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#21182d] sm:text-3xl">
@@ -49,7 +49,7 @@ export function AccessGate({
         <button
           type="button"
           onClick={onManageAccount}
-          className="mt-7 inline-flex h-10 items-center gap-2 rounded-xl border border-[#e7d5f8] px-4 text-xs font-bold text-[#7133bd] transition hover:bg-[#f8f2ff]"
+          className="mt-7 inline-flex h-10 items-center gap-2 rounded-xl border border-[#ffd9b3] px-4 text-xs font-bold text-[#ff7a1a] transition hover:bg-[#fff7ea]"
         >
           <UserRound size={15} /> Minha conta
         </button>

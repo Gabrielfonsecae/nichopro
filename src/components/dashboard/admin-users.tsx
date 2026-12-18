@@ -187,7 +187,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
     <section>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
+          <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#e8660d]">
             Área administrativa
           </p>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#21182d] sm:text-3xl">
@@ -203,7 +203,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
             setEditingUser(null);
             setCreating(true);
           }}
-          className="flex h-10 items-center gap-2 rounded-xl bg-[#7133bd] px-4 text-xs font-bold text-white hover:bg-[#5e279e]"
+          className="flex h-10 items-center gap-2 rounded-xl bg-[#ff7a1a] px-4 text-xs font-bold text-white hover:bg-[#e8660d]"
         >
           <Plus size={16} /> Criar usuário
         </button>
@@ -263,7 +263,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-[220px] items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1e7fc] font-bold text-[#7235b2]">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1e7fc] font-bold text-[#e8660d]">
                       {user.full_name.charAt(0).toUpperCase() || "?"}
                     </span>
                     <span className="min-w-0">
@@ -272,7 +272,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       </span>
                       <span className="block truncate text-xs text-[#81788a]">{user.email}</span>
                     </span>
-                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${user.role === "admin" ? "bg-purple-100 text-purple-800" : "bg-slate-100 text-slate-700"}`}>
+                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${user.role === "admin" ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-slate-700"}`}>
                       {user.role === "admin" ? "ADMIN" : "USUÁRIO"}
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                         setEditingUser(user);
                       }}
                       aria-label={`Editar ${user.full_name}`}
-                      className="rounded-lg p-2 text-[#7133bd] hover:bg-[#f5effb]"
+                      className="rounded-lg p-2 text-[#ff7a1a] hover:bg-[#fff7ea]"
                     >
                       <Pencil size={16} />
                     </button>
@@ -309,7 +309,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       onChange={(event) =>
                         void updateStatus(user, "accessStatus", event.target.value as AccessStatus)
                       }
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#9c60e9]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#ff7a1a]"
                     >
                       <option value="pending">Aguardando revisão</option>
                       <option value="approved">Aprovado</option>
@@ -324,7 +324,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       onChange={(event) =>
                         void updateStatus(user, "paymentStatus", event.target.value as PaymentStatus)
                       }
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#9c60e9]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#ff7a1a]"
                     >
                       <option value="pending">Pendente</option>
                       <option value="paid">Pago</option>
@@ -395,7 +395,7 @@ function SummaryCard({
 }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-[#ece6f0] bg-white p-4 shadow-sm">
-      <span className="grid size-10 place-items-center rounded-xl bg-[#f3eaff] text-[#7133bd]">
+      <span className="grid size-10 place-items-center rounded-xl bg-[#fff1e2] text-[#ff7a1a]">
         <Icon size={18} />
       </span>
       <span>

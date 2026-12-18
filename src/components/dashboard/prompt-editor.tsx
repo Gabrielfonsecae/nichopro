@@ -58,7 +58,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
   }
 
   const inputClass =
-    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm text-[#30253b] outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100";
+    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm text-[#30253b] outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#150c20]/65 p-4 backdrop-blur-sm">
@@ -70,7 +70,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a55d4]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e8660d]">
               Biblioteca
             </p>
             <h2 id="prompt-editor-title" className="mt-1 text-xl font-extrabold text-[#21182d]">
@@ -125,7 +125,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
               value={form.description}
               onChange={(event) => update("description", event.target.value)}
               placeholder="Explique o resultado que este prompt ajuda a criar."
-              className="mt-1.5 w-full resize-y rounded-xl border border-[#e7e2eb] bg-white px-3.5 py-3 text-sm outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-[#e7e2eb] bg-white px-3.5 py-3 text-sm outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100"
             />
           </label>
 
@@ -166,7 +166,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
                 type="checkbox"
                 checked={form.is_published}
                 onChange={(event) => update("is_published", event.target.checked)}
-                className="size-4 accent-[#7936c5]"
+                className="size-4 accent-[#ff7a1a]"
               />
               Publicado para usuários
             </label>
@@ -180,7 +180,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
               value={form.prompt_text}
               onChange={(event) => update("prompt_text", event.target.value)}
               placeholder="Descreva o prompt completo que o cliente poderá consultar e copiar."
-              className="mt-1.5 w-full resize-y rounded-xl border border-[#e7e2eb] bg-white px-3.5 py-3 text-sm leading-6 outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100"
+              className="mt-1.5 w-full resize-y rounded-xl border border-[#e7e2eb] bg-white px-3.5 py-3 text-sm leading-6 outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100"
             />
           </label>
 
@@ -192,7 +192,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
           <button
             type="submit"
             disabled={saving || subniches.length === 0}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] text-sm font-bold text-white disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a1a] to-[#6322b4] text-sm font-bold text-white disabled:opacity-50"
           >
             {saving && <LoaderCircle size={16} className="animate-spin" />}
             {saving ? "Salvando..." : prompt ? "Salvar alterações" : "Publicar card"}

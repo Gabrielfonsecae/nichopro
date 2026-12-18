@@ -54,9 +54,32 @@ export type NicheInput = Pick<Niche, "name" | "description" | "cover_image_url">
 
 export type SubnicheInput = Pick<Subniche, "name" | "cover_image_url">;
 
+export type FeedCollection = {
+  id: string;
+  name: string;
+  description: string;
+  cover_image_url: string;
+  sort_order: number;
+  is_published: boolean;
+  created_by?: string | null;
+  created_at: string;
+};
+
+export type FeedCollectionPrompt = {
+  collection_id: string;
+  prompt_id: string;
+  sort_order: number;
+};
+
+export type FeedCollectionInput = Pick<
+  FeedCollection,
+  "name" | "description" | "cover_image_url" | "is_published"
+>;
+
 export type DashboardSection =
   | "home"
   | "niches"
+  | "feed"
   | "library"
   | "favorites"
   | "account"

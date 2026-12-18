@@ -28,14 +28,14 @@ export function AuthInput({
 }: AuthInputProps) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#4c4356]">
+      <span className="mb-1.5 flex items-center justify-between text-xs font-semibold text-white/80">
         <span>{label}</span>
-        {hint && <span className="font-normal text-[#9a91a2]">{hint}</span>}
+        {hint && <span className="font-normal text-white/45">{hint}</span>}
       </span>
       <span className="relative block">
         <Icon
           size={17}
-          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#a198aa]"
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40"
         />
         <input
           autoComplete={autoComplete}
@@ -45,7 +45,7 @@ export function AuthInput({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className={`h-12 w-full rounded-xl border border-[#e7e2eb] bg-white pl-10 text-sm outline-none transition placeholder:text-[#aaa2b2] focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100 ${rightSlot ? "pr-12" : "pr-4"}`}
+          className={`h-12 w-full rounded-xl border border-white/15 bg-white/[0.06] text-white pl-10 text-sm outline-none transition placeholder:text-white/35 focus:border-[#ff7a1a] focus:ring-4 focus:ring-[#ff7a1a]/20 ${rightSlot ? "pr-12" : "pr-4"}`}
         />
         {rightSlot && (
           <span className="absolute right-3 top-1/2 -translate-y-1/2">

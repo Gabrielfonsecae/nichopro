@@ -4,7 +4,7 @@ import {
   Grid2X2,
   Heart,
   Home,
-  Layers3,
+  LayoutGrid,
   LogOut,
   Menu,
   Search,
@@ -28,6 +28,7 @@ type DashboardShellProps = {
 const userNavigation = [
   { name: "Início", icon: Home, action: "home" as const },
   { name: "Nichos", icon: Grid2X2, action: "niches" as const },
+  { name: "Feed", icon: LayoutGrid, action: "feed" as const },
   { name: "Meus prompts", icon: Search, action: "library" as const },
   { name: "Favoritos", icon: Heart, action: "favorites" as const },
   { name: "Minha conta", icon: UserRound, action: "account" as const },
@@ -36,14 +37,16 @@ const userNavigation = [
 const mobileNavigation = [
   { ...userNavigation[0], name: "Início" },
   { ...userNavigation[1], name: "Nichos" },
-  { ...userNavigation[2], name: "Prompts" },
-  { ...userNavigation[3], name: "Favoritos" },
-  { ...userNavigation[4], name: "Conta" },
+  { ...userNavigation[2], name: "Feed" },
+  { ...userNavigation[3], name: "Prompts" },
+  { ...userNavigation[4], name: "Favoritos" },
+  { ...userNavigation[5], name: "Conta" },
 ];
 
 const sectionLabels: Record<DashboardSection, string> = {
   home: "Início",
   niches: "Explorar nichos",
+  feed: "Feed",
   library: "Biblioteca de prompts",
   favorites: "Favoritos",
   account: "Minha conta",
@@ -66,15 +69,15 @@ export function DashboardShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f5fa] lg:flex">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col bg-[#1a1025] text-white lg:flex">
+    <div className="min-h-screen bg-[#fffaf2] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col bg-[#170b24] text-white lg:flex">
         <div className="flex h-[78px] items-center gap-3 border-b border-white/10 px-6">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#a66aff] to-[#6722c7]">
-            <Layers3 size={22} />
-          </span>
           <span>
-            <span className="block text-lg font-extrabold tracking-tight">NichoPro</span>
-            <span className="block text-[10px] text-white/55">Prompts · Serviços · Soluções</span>
+            <span className="block text-[22px] font-black leading-6 tracking-tight">
+              <span className="text-[#fff7ea]">Nicho</span>
+              <span className="text-[#ff7a1a]">Pro</span>
+            </span>
+            <span className="block text-[10px] text-white/55">Sua foto. Design nível agência.</span>
           </span>
         </div>
 
@@ -84,7 +87,7 @@ export function DashboardShell({
               key={name}
               type="button"
               onClick={() => navigate(action)}
-              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === action ? "bg-gradient-to-r from-[#7832cf] to-[#5720a1] font-semibold text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
+              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === action ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
             >
               <Icon size={18} />
               {name}
@@ -94,7 +97,7 @@ export function DashboardShell({
             <button
               type="button"
               onClick={() => navigate("users")}
-              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === "users" ? "bg-gradient-to-r from-[#7832cf] to-[#5720a1] font-semibold text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
+              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === "users" ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
             >
               <Users size={18} />
               Administração
@@ -112,7 +115,7 @@ export function DashboardShell({
         </div>
 
         <div className="flex items-center gap-3 border-t border-white/10 px-4 py-4">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#8d4ed1] text-sm font-bold">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ff7a1a] text-sm font-bold">
             {user.name.charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0 flex-1">
@@ -138,7 +141,7 @@ export function DashboardShell({
             type="button"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-xl p-2 text-[#4c4057] hover:bg-[#f1edf5] lg:hidden"
+            className="rounded-xl p-2 text-[#4c4057] hover:bg-[#fff7ea] lg:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -149,21 +152,21 @@ export function DashboardShell({
             <span className="hidden max-w-[220px] truncate text-sm text-[#81788a] md:block">
               {user.email}
             </span>
-            <span className="grid size-9 place-items-center rounded-full bg-[#eee2fb] font-bold text-[#7235b2]">
+            <span className="grid size-9 place-items-center rounded-full bg-[#fff1e2] font-bold text-[#e8660d]">
               {user.name.charAt(0).toUpperCase()}
             </span>
           </div>
         </header>
 
         {menuOpen && (
-          <div className="fixed inset-0 top-[68px] z-30 bg-[#1a1025] px-4 py-5 text-white lg:hidden">
+          <div className="fixed inset-0 top-[68px] z-30 bg-[#170b24] px-4 py-5 text-white lg:hidden">
             <nav className="space-y-2">
               {userNavigation.map(({ name, icon: Icon, action }) => (
                 <button
                   key={name}
                   type="button"
                   onClick={() => navigate(action)}
-                  className={`flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm ${section === action ? "bg-[#7533c1]" : "text-white/75 hover:bg-white/10"}`}
+                  className={`flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm ${section === action ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/75 hover:bg-white/10"}`}
                 >
                   <Icon size={18} />
                   {name}
@@ -173,7 +176,7 @@ export function DashboardShell({
                 <button
                   type="button"
                   onClick={() => navigate("users")}
-                  className={`flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm ${section === "users" ? "bg-[#7533c1]" : "text-white/75 hover:bg-white/10"}`}
+                  className={`flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm ${section === "users" ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/75 hover:bg-white/10"}`}
                 >
                   <Users size={18} /> Administração
                 </button>
@@ -194,13 +197,13 @@ export function DashboardShell({
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[#e9e3ed] bg-white/95 px-2 py-2 backdrop-blur lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-[#e9e3ed] bg-white/95 px-2 py-2 backdrop-blur lg:hidden">
         {mobileNavigation.map(({ name, icon: Icon, action }) => (
           <button
             key={name}
             type="button"
             onClick={() => navigate(action)}
-            className={`flex flex-col items-center gap-1 py-1 text-[10px] ${section === action ? "text-[#7533c1]" : "text-[#746b7d]"}`}
+            className={`flex flex-col items-center gap-1 py-1 text-[10px] ${section === action ? "text-[#ff7a1a]" : "text-[#746b7d]"}`}
           >
             <Icon size={19} />
             <span className="max-w-full truncate">{name}</span>

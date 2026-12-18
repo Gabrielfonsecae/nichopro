@@ -20,10 +20,10 @@ export function HomeOverview({
 }: HomeOverviewProps) {
   return (
     <div>
-      <section className="relative overflow-hidden rounded-[26px] bg-[#24152f] p-6 text-white sm:p-9 lg:p-11">
-        <div className="absolute -right-10 -top-20 size-72 rounded-full bg-[#7435ba]/30 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[26px] bg-[#170b24] p-6 text-white sm:p-9 lg:p-11">
+        <div className="absolute -right-10 -top-20 size-72 rounded-full bg-[#ff7a1a]/30 blur-3xl" />
         <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-purple-100">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-[#ffb27a]">
             <Sparkles size={13} /> BIBLIOTECA NICHOPRO
           </span>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[42px]">
@@ -36,7 +36,7 @@ export function HomeOverview({
           <button
             type="button"
             onClick={onExploreNiches}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-xs font-bold text-[#5e279e] transition hover:bg-purple-50"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[#ff7a1a] px-4 text-xs font-black text-[#2a1400] transition hover:bg-[#ffb27a]"
           >
             <Search size={15} /> Explorar nichos <ArrowRight size={15} />
           </button>
@@ -46,7 +46,7 @@ export function HomeOverview({
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#e8660d]">
               Encontre sua área
             </p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#21182d]">
@@ -99,7 +99,7 @@ export function HomeOverview({
                           key={subniche.id}
                           type="button"
                           onClick={() => onOpenSubniche(subniche.id)}
-                          className="rounded-full bg-[#f4eff9] px-2.5 py-1.5 text-[10px] font-semibold text-[#7133bd] transition hover:bg-[#eadcf8]"
+                          className="rounded-full bg-[#fff1e2] px-2.5 py-1.5 text-[10px] font-semibold text-[#ff7a1a] transition hover:bg-[#ffe3c7]"
                         >
                           {subniche.name}
                         </button>
@@ -108,7 +108,7 @@ export function HomeOverview({
                         <button
                           type="button"
                           onClick={onExploreNiches}
-                          className="rounded-full px-2.5 py-1.5 text-[10px] font-semibold text-[#81788a] hover:bg-[#f4eff9]"
+                          className="rounded-full px-2.5 py-1.5 text-[10px] font-semibold text-[#81788a] hover:bg-[#fff1e2]"
                         >
                           +{nicheSubniches.length - 3}
                         </button>

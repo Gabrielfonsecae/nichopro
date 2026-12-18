@@ -66,10 +66,10 @@ export function AuthScreen() {
   }, [setUser, supabase]);
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
+    <main className="grid min-h-screen bg-[#170b24] lg:grid-cols-[1.05fr_0.95fr]">
       <AuthVisual />
       <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-10 sm:px-10 lg:px-12">
-        <div className="pointer-events-none absolute -right-36 -top-32 size-80 rounded-full bg-purple-100/70 blur-3xl lg:hidden" />
+        <div className="pointer-events-none absolute -right-36 -top-32 size-80 rounded-full bg-[#ff7a1a]/15 blur-3xl lg:hidden" />
         <div className="absolute left-6 top-6 sm:left-10 sm:top-8 lg:hidden">
           <BrandMark />
         </div>
@@ -77,7 +77,7 @@ export function AuthScreen() {
         <div className="relative z-10 w-full max-w-[430px] pt-12 lg:pt-0">
           {!isReady ? (
             <div className="flex min-h-72 items-center justify-center">
-              <span className="size-8 animate-spin rounded-full border-[3px] border-[#e9dcf8] border-t-[#7936c5]" />
+              <span className="size-8 animate-spin rounded-full border-[3px] border-white/15 border-t-[#ff7a1a]" />
               <span className="sr-only">Validando sua sessão...</span>
             </div>
           ) : sessionError ? (
@@ -94,8 +94,8 @@ export function AuthScreen() {
           )}
         </div>
 
-        <p className="relative z-10 mt-10 text-center text-[11px] text-[#aaa2b2] lg:absolute lg:bottom-8">
-          Feito para quem transforma boas ideias em bons negócios.
+        <p className="relative z-10 mt-10 text-center text-[11px] text-white/40 lg:absolute lg:bottom-8">
+          Sua foto. Design nível agência.
         </p>
       </section>
     </main>

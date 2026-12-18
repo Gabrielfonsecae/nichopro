@@ -53,7 +53,7 @@ function FilterChips({
             onClick={() => onChange(option.value)}
             className={`h-9 shrink-0 rounded-full px-4 text-xs font-bold transition ${
               value === option.value
-                ? "bg-[#7133bd] text-white"
+                ? "bg-[#ff7a1a] text-[#2a1400]"
                 : "border border-[#e7e2eb] bg-white text-[#5b5065] hover:border-[#c9a8ef]"
             }`}
           >
@@ -184,7 +184,7 @@ export function PromptLibrary({
 
   return (
     <div>
-      <section className="relative overflow-hidden rounded-[26px] bg-[#24152f] p-5 text-white sm:p-8 lg:p-9">
+      <section className="relative overflow-hidden rounded-[26px] bg-[#170b24] p-5 text-white sm:p-8 lg:p-9">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={
@@ -195,7 +195,7 @@ export function PromptLibrary({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1a0f25] via-[#1a0f25]/90 to-[#1a0f25]/45" />
         <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-purple-100">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-orange-100">
             <Sparkles size={13} /> {favoritesOnly ? "SEUS FAVORITOS" : "BIBLIOTECA DE PROMPTS"}
           </span>
           <h1 className="mt-4 max-w-xl text-[28px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[36px]">
@@ -228,7 +228,7 @@ export function PromptLibrary({
       <section ref={libraryTopRef} className="mt-7 scroll-mt-4">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#e8660d]">
               {favoritesOnly ? "Coleção pessoal" : selectedNiche?.name ?? "Todos os nichos"}
             </p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#21182d]">
@@ -243,7 +243,7 @@ export function PromptLibrary({
               <button
                 type="button"
                 onClick={() => setIsCreating(true)}
-                className="flex h-10 items-center gap-2 rounded-xl bg-[#7133bd] px-4 text-xs font-bold text-white transition hover:bg-[#5e279e]"
+                className="flex h-10 items-center gap-2 rounded-xl bg-[#ff7a1a] px-4 text-xs font-bold text-[#2a1400] transition hover:bg-[#e8660d]"
               >
                 <Plus size={16} /> Novo card
               </button>
@@ -287,7 +287,7 @@ export function PromptLibrary({
                 setActiveCategory(event.target.value);
                 setCurrentPage(1);
               }}
-              className="mt-1.5 h-10 w-full max-w-xs rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#9c60e9]"
+              className="mt-1.5 h-10 w-full max-w-xs rounded-xl border border-[#e7e2eb] bg-white px-3 text-xs font-medium normal-case tracking-normal text-[#30253b] outline-none focus:border-[#ff7a1a]"
             >
               <option value="all">Todas as categorias</option>
               {categories.map((category) => (
@@ -319,7 +319,7 @@ export function PromptLibrary({
                   key={niche.id}
                   type="button"
                   onClick={() => chooseNiche(niche.id)}
-                  className="group relative min-h-56 overflow-hidden rounded-3xl bg-[#24152f] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  className="group relative min-h-56 overflow-hidden rounded-3xl bg-[#170b24] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   {collage.length > 0 ? (
                     <span aria-hidden="true" className="absolute inset-0 flex">
@@ -372,7 +372,7 @@ export function PromptLibrary({
                     setActiveSubnicheId(subniche.id);
                     setCurrentPage(1);
                   }}
-                  className="group relative min-h-48 overflow-hidden rounded-3xl bg-[#24152f] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  className="group relative min-h-48 overflow-hidden rounded-3xl bg-[#170b24] text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   {cover && (
                     <span
@@ -474,7 +474,7 @@ export function PromptLibrary({
                       onClick={() => goToPage(page)}
                       className={`grid size-9 place-items-center rounded-lg text-xs font-bold transition ${
                         page === displayPage
-                          ? "bg-[#7133bd] text-white"
+                          ? "bg-[#ff7a1a] text-[#2a1400]"
                           : "border border-[#e7e2eb] bg-white text-[#5b5065] hover:border-[#c9a8ef]"
                       }`}
                     >

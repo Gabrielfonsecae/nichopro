@@ -74,14 +74,14 @@ export function PromptDetail({ prompt, isFavorite, onClose, onToggleFavorite }: 
             type="button"
             aria-pressed={isFavorite}
             onClick={onToggleFavorite}
-            className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg border border-[#e7d5f8] px-3 text-xs font-bold text-[#7133bd] transition hover:bg-[#f8f2ff]"
+            className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg border border-[#ffd9b3] px-3 text-xs font-bold text-[#ff7a1a] transition hover:bg-[#fff7ea]"
           >
             <Heart size={15} fill={isFavorite ? "currentColor" : "none"} />
             {isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
           </button>
           <div className="mt-5 rounded-2xl border border-[#eee7f5] bg-[#faf8fc] px-4 pb-4">
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-2 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-[#7133bd] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-2 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-[#ff7a1a] [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">Ver prompt completo</span>
                 <span className="hidden group-open:inline">Ocultar prompt</span>
                 <span
@@ -108,7 +108,7 @@ export function PromptDetail({ prompt, isFavorite, onClose, onToggleFavorite }: 
             <button
               type="button"
               onClick={copyPrompt}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] text-sm font-bold text-white transition hover:opacity-95"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a1a] to-[#6322b4] text-sm font-bold text-white transition hover:opacity-95"
             >
               {copied ? <Check size={16} /> : <Copy size={16} />}
               {copied ? "Prompt copiado!" : "Copiar prompt"}

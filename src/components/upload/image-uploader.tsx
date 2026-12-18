@@ -14,7 +14,7 @@ type ImageUploaderProps = {
 };
 
 const inputClass =
-  "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white pl-10 text-sm text-[#30253b] outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100";
+  "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white pl-10 text-sm text-[#30253b] outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100";
 
 export function ImageUploader({
   value,

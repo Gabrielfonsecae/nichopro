@@ -6,12 +6,16 @@ import { AccountSettings } from "@/components/dashboard/account-settings";
 import { AccessGate } from "@/components/dashboard/access-gate";
 import { AdminUsers } from "@/components/dashboard/admin-users";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { FeedCollections } from "@/components/dashboard/feed-collections";
 import { HomeOverview } from "@/components/dashboard/home-overview";
 import { NicheExplorer } from "@/components/dashboard/niche-explorer";
 import { PromptLibrary } from "@/components/dashboard/prompt-library";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type {
   DashboardSection,
+  FeedCollection,
+  FeedCollectionInput,
+  FeedCollectionPrompt,
   Niche,
   NicheInput,
   Profile,
@@ -38,6 +42,11 @@ export function DashboardScreen() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesError, setFavoritesError] = useState("");
+  const [feedCollections, setFeedCollections] = useState<FeedCollection[]>([]);
+  const [feedCollectionPrompts, setFeedCollectionPrompts] = useState<
+    FeedCollectionPrompt[]
+  >([]);
+  const [feedMigrationMissing, setFeedMigrationMissing] = useState(false);
   const [section, setSection] = useState<DashboardSection>("home");
   const [selectedSubnicheId, setSelectedSubnicheId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -109,6 +118,9 @@ export function DashboardScreen() {
       setPrompts([]);
       setFavorites([]);
       setFavoritesError("");
+      setFeedCollections([]);
+      setFeedCollectionPrompts([]);
+      setFeedMigrationMissing(false);
       setLoading(false);
       return;
     }
@@ -133,6 +145,8 @@ export function DashboardScreen() {
       { data: subnicheData, error: subnicheError },
       { data: promptData, error: promptError },
       { data: favoriteData, error: favoriteError },
+      { data: feedCollectionData, error: feedCollectionError },
+      { data: feedCollectionPromptData, error: feedCollectionPromptError },
     ] = await Promise.all([
       supabase.from("niches").select("*").order("sort_order"),
       supabase.from("subniches").select("*").order("sort_order"),
@@ -141,6 +155,15 @@ export function DashboardScreen() {
         .from("prompt_favorites")
         .select("prompt_id")
         .eq("user_id", session.user.id),
+      supabase
+        .from("feed_collections")
+        .select("*")
+        .order("sort_order")
+        .order("created_at"),
+      supabase
+        .from("feed_collection_prompts")
+        .select("*")
+        .order("sort_order"),
     ]);
 
     const dataError = nicheError ?? subnicheError ?? promptError;
@@ -161,6 +184,19 @@ export function DashboardScreen() {
     } else {
       setFavorites((favoriteData ?? []).map((item) => item.prompt_id));
       setFavoritesError("");
+    }
+    // Coleções de Feed: se a migration ainda não foi aplicada, o dashboard
+    // abre normalmente e só a seção Feed mostra o aviso.
+    if (feedCollectionError || feedCollectionPromptError) {
+      setFeedCollections([]);
+      setFeedCollectionPrompts([]);
+      setFeedMigrationMissing(true);
+    } else {
+      setFeedCollections((feedCollectionData ?? []) as FeedCollection[]);
+      setFeedCollectionPrompts(
+        (feedCollectionPromptData ?? []) as FeedCollectionPrompt[],
+      );
+      setFeedMigrationMissing(false);
     }
     setLoading(false);
   }, [router, setAuthUser, supabase]);
@@ -231,6 +267,112 @@ export function DashboardScreen() {
         subniche.id === id ? { ...subniche, ...input } : subniche,
       ),
     );
+  }
+
+  async function saveFeedCollection(
+    input: FeedCollectionInput,
+    id?: string,
+  ): Promise<string> {
+    if (!supabase || profile?.role !== "admin") {
+      throw new Error("Somente administradores podem gerenciar coleções.");
+    }
+    const query = id
+      ? supabase.from("feed_collections").update(input).eq("id", id)
+      : supabase.from("feed_collections").insert({
+          ...input,
+          sort_order: feedCollections.length,
+          created_by: profile.id,
+        });
+    const { data, error: saveError } = await query.select("*").maybeSingle();
+    if (saveError || !data) {
+      throw new Error(
+        saveError?.message ??
+          "A coleção não foi salva. Confirme se a migration 202612170001_feed_collections.sql foi aplicada.",
+      );
+    }
+    const saved = data as FeedCollection;
+    setFeedCollections((current) =>
+      id
+        ? current.map((collection) =>
+            collection.id === id ? saved : collection,
+          )
+        : [...current, saved],
+    );
+    setFeedMigrationMissing(false);
+    return saved.id;
+  }
+
+  async function deleteFeedCollection(
+    collection: FeedCollection,
+  ): Promise<boolean> {
+    if (!supabase || profile?.role !== "admin") return false;
+    if (
+      !window.confirm(
+        `Excluir a coleção “${collection.name}”? Os prompts continuam na biblioteca.`,
+      )
+    ) {
+      return false;
+    }
+    const { data, error: deleteError } = await supabase
+      .from("feed_collections")
+      .delete()
+      .eq("id", collection.id)
+      .select("id")
+      .maybeSingle();
+    if (deleteError || !data) {
+      setError("Não foi possível excluir a coleção. Tente novamente.");
+      return false;
+    }
+    setFeedCollections((current) =>
+      current.filter((item) => item.id !== collection.id),
+    );
+    setFeedCollectionPrompts((current) =>
+      current.filter((item) => item.collection_id !== collection.id),
+    );
+    return true;
+  }
+
+  async function saveFeedCollectionPrompts(
+    collectionId: string,
+    promptIds: string[],
+  ) {
+    if (!supabase || profile?.role !== "admin") {
+      throw new Error("Somente administradores podem gerenciar coleções.");
+    }
+    if (promptIds.length > 0) {
+      const { error: upsertError } = await supabase
+        .from("feed_collection_prompts")
+        .upsert(
+          promptIds.map((promptId, index) => ({
+            collection_id: collectionId,
+            prompt_id: promptId,
+            sort_order: index,
+          })),
+          { onConflict: "collection_id,prompt_id" },
+        );
+      if (upsertError) throw new Error(upsertError.message);
+    }
+    let deleteQuery = supabase
+      .from("feed_collection_prompts")
+      .delete()
+      .eq("collection_id", collectionId);
+    if (promptIds.length > 0) {
+      deleteQuery = deleteQuery.not(
+        "prompt_id",
+        "in",
+        `(${promptIds.join(",")})`,
+      );
+    }
+    const { error: deleteError } = await deleteQuery;
+    if (deleteError) throw new Error(deleteError.message);
+    setFeedCollectionPrompts((current) => [
+      ...current.filter((item) => item.collection_id !== collectionId),
+      ...promptIds.map((promptId, index) => ({
+        collection_id: collectionId,
+        prompt_id: promptId,
+        sort_order: index,
+      })),
+    ]);
   }
 
   async function toggleFavorite(promptId: string) {
@@ -336,7 +478,7 @@ export function DashboardScreen() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f7f5fa] px-5 py-8" aria-busy="true">
+      <main className="min-h-screen bg-[#fffaf2] px-5 py-8" aria-busy="true">
         <div className="mx-auto w-full max-w-7xl">
           <p className="text-sm font-semibold text-[#81788a]">Abrindo sua biblioteca...</p>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -372,20 +514,20 @@ export function DashboardScreen() {
     }
 
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f7f5fa] px-5">
+      <main className="grid min-h-screen place-items-center bg-[#fffaf2] px-5">
         <div role="alert" className="max-w-xl rounded-2xl border border-rose-200 bg-white p-6 text-sm leading-6 text-rose-800 shadow-sm">
           <p>{error || "Não foi possível abrir o dashboard."}</p>
           <button
             type="button"
             onClick={() => void retryDashboard()}
-            className="mt-5 rounded-xl bg-[#7133bd] px-4 py-2.5 font-bold text-white"
+            className="mt-5 rounded-xl bg-[#ff7a1a] px-4 py-2.5 font-bold text-white"
           >
             Tentar novamente
           </button>
           <button
             type="button"
             onClick={() => void signOut()}
-            className="ml-3 mt-5 rounded-xl border border-[#e7e2eb] px-4 py-2.5 font-bold text-[#7133bd]"
+            className="ml-3 mt-5 rounded-xl border border-[#e7e2eb] px-4 py-2.5 font-bold text-[#ff7a1a]"
           >
             Sair e voltar ao login
           </button>
@@ -457,6 +599,22 @@ export function DashboardScreen() {
         onExploreNiches={() => setSection("niches")}
       />
     );
+  } else if (section === "feed") {
+    content = (
+      <FeedCollections
+        collections={feedCollections}
+        collectionPrompts={feedCollectionPrompts}
+        prompts={prompts}
+        subniches={subniches}
+        favorites={favorites}
+        isAdmin={role === "admin"}
+        migrationMissing={feedMigrationMissing}
+        onToggleFavorite={(promptId) => void toggleFavorite(promptId)}
+        onSaveCollection={saveFeedCollection}
+        onDeleteCollection={deleteFeedCollection}
+        onSaveCollectionPrompts={saveFeedCollectionPrompts}
+      />
+    );
   } else if (section === "favorites" && favoritesError) {
     content = (
       <section className="mx-auto max-w-2xl rounded-3xl border border-amber-200 bg-white p-6 text-center shadow-sm sm:p-9">
@@ -467,7 +625,7 @@ export function DashboardScreen() {
         <button
           type="button"
           onClick={() => void refreshFavorites()}
-          className="mt-5 rounded-xl bg-[#7133bd] px-4 py-2.5 text-xs font-bold text-white"
+          className="mt-5 rounded-xl bg-[#ff7a1a] px-4 py-2.5 text-xs font-bold text-white"
         >
           Tentar novamente
         </button>

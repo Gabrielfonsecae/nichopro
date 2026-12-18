@@ -35,7 +35,7 @@ export function NicheExplorer({
   return (
     <div>
       <div className="mb-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#e8660d]">
           Navegue por assunto
         </p>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#21182d] sm:text-3xl">
@@ -121,7 +121,7 @@ export function NicheExplorer({
                           </span>
                           <ArrowRight
                             size={16}
-                            className="shrink-0 text-[#8a55d4] transition-transform group-hover:translate-x-1"
+                            className="shrink-0 text-[#e8660d] transition-transform group-hover:translate-x-1"
                           />
                         </div>
                       </button>
@@ -130,7 +130,7 @@ export function NicheExplorer({
                           type="button"
                           onClick={() => setEditing({ niche, subniche })}
                           aria-label={`Editar ${subniche.name}`}
-                          className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/90 text-[#7133bd] shadow transition hover:bg-white"
+                          className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/90 text-[#ff7a1a] shadow transition hover:bg-white"
                         >
                           <Pencil size={14} />
                         </button>

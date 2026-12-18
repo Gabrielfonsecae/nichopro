@@ -34,7 +34,7 @@ export function UserEditor({ user, onClose, onSave }: UserEditorProps) {
   }
 
   const inputClass =
-    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100";
+    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#150c20]/65 p-4 backdrop-blur-sm">
@@ -46,7 +46,7 @@ export function UserEditor({ user, onClose, onSave }: UserEditorProps) {
       >
         <div className="mb-5 flex items-start justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a55d4]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e8660d]">
               {user ? "Editar conta" : "Novo acesso"}
             </p>
             <h2 id="user-editor-title" className="mt-1 text-xl font-extrabold text-[#21182d]">
@@ -118,7 +118,7 @@ export function UserEditor({ user, onClose, onSave }: UserEditorProps) {
           <button
             type="submit"
             disabled={saving}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] text-sm font-bold text-white disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a1a] to-[#6322b4] text-sm font-bold text-white disabled:opacity-50"
           >
             {saving && <LoaderCircle size={16} className="animate-spin" />}
             {saving ? "Salvando..." : user ? "Salvar alterações" : "Enviar convite"}

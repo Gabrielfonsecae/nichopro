@@ -26,7 +26,7 @@ export function AccountSettings({
   const [passwordError, setPasswordError] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
   const inputClass =
-    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm text-[#30253b] outline-none focus:border-[#9c60e9] focus:ring-4 focus:ring-purple-100";
+    "mt-1.5 h-11 w-full rounded-xl border border-[#e7e2eb] bg-white px-3.5 text-sm text-[#30253b] outline-none focus:border-[#ff7a1a] focus:ring-4 focus:ring-orange-100";
 
   async function saveName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,7 +69,7 @@ export function AccountSettings({
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#8a55d4]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#e8660d]">
           Seus dados
         </p>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#21182d] sm:text-3xl">
@@ -83,7 +83,7 @@ export function AccountSettings({
       <div className="grid gap-5">
         <section className="rounded-3xl border border-[#ece6f0] bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-5 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#f3eaff] text-[#7936c5]">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#fff1e2] text-[#ff7a1a]">
               <UserRound size={19} />
             </span>
             <div>
@@ -123,7 +123,7 @@ export function AccountSettings({
             <button
               type="submit"
               disabled={savingName || fullName.trim() === name}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#7133bd] px-4 text-xs font-bold text-white transition hover:bg-[#5e279e] disabled:opacity-50"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#ff7a1a] px-4 text-xs font-bold text-[#2a1400] transition hover:bg-[#e8660d] disabled:opacity-50"
             >
               {savingName ? <LoaderCircle size={15} className="animate-spin" /> : <Save size={15} />}
               Salvar nome
@@ -133,7 +133,7 @@ export function AccountSettings({
 
         <section className="rounded-3xl border border-[#ece6f0] bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-5 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#f3eaff] text-[#7936c5]">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#fff1e2] text-[#ff7a1a]">
               <KeyRound size={19} />
             </span>
             <div>
@@ -172,7 +172,7 @@ export function AccountSettings({
             <button
               type="submit"
               disabled={savingPassword}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#e7d5f8] px-4 text-xs font-bold text-[#7133bd] transition hover:bg-[#f8f2ff] disabled:opacity-50"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#ffd9b3] px-4 text-xs font-bold text-[#ff7a1a] transition hover:bg-[#fff7ea] disabled:opacity-50"
             >
               {savingPassword && <LoaderCircle size={15} className="animate-spin" />}
               Atualizar senha

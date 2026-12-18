@@ -39,7 +39,7 @@ export function PromptCard({
   }
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-[#ece6f0] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-950/5">
+    <article className="group overflow-hidden rounded-2xl border border-[#ece6f0] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-950/5">
       <div className="relative aspect-[4/5] overflow-hidden">
         <button
           type="button"
@@ -90,7 +90,7 @@ export function PromptCard({
                 ? "bg-emerald-500 text-white"
                 : copyError
                   ? "bg-red-500 text-white"
-                  : "bg-[#7133bd] text-white hover:bg-[#5f27a3]"
+                  : "bg-[#ff7a1a] text-[#2a1400] hover:bg-[#e8660d]"
             }`}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -101,7 +101,7 @@ export function PromptCard({
               type="button"
               onClick={onEdit}
               aria-label={`Editar ${prompt.title}`}
-              className="grid size-9 place-items-center rounded-lg border border-[#e7d5f8] text-[#7133bd] transition hover:bg-[#f8f2ff]"
+              className="grid size-9 place-items-center rounded-lg border border-[#ffd9b3] text-[#ff7a1a] transition hover:bg-[#fff7ea]"
             >
               <Pencil size={14} />
             </button>

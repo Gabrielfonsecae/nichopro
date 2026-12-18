@@ -109,31 +109,31 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
   return (
     <section className="w-full max-w-[430px]">
       <div className="mb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8a55d4]">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffb27a]">
           {isSignup ? "Comece agora" : "Bem-vindo de volta"}
         </p>
-        <h1 className="mt-2 text-[32px] font-extrabold tracking-[-0.04em] text-[#21182d] sm:text-[36px]">
+        <h1 className="mt-2 text-[32px] font-extrabold tracking-[-0.04em] text-[#fff7ea] sm:text-[36px]">
           {isSignup ? "Crie sua conta" : "Entre na sua conta"}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-[#81788a]">
+        <p className="mt-2 text-sm leading-6 text-white/60">
           {isSignup
-            ? "Crie seu acesso gratuito e encontre inspiração para sua marca."
-            : "Acesse seus prompts favoritos e continue criando."}
+            ? "Crie sua conta para assinar e acessar a biblioteca completa."
+            : "Acesse a biblioteca e copie o comando do seu nicho."}
         </p>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 rounded-xl bg-[#efedf2] p-1 text-sm font-semibold">
+      <div className="mb-6 grid grid-cols-2 rounded-xl bg-white/[0.07] p-1 text-sm font-semibold">
         <button
           type="button"
           onClick={() => changeMode("login")}
-          className={`rounded-lg px-4 py-2.5 transition ${!isSignup ? "bg-white text-[#39274c] shadow-sm" : "text-[#81788a] hover:text-[#39274c]"}`}
+          className={`rounded-lg px-4 py-2.5 transition ${!isSignup ? "bg-[#ff7a1a] text-[#2a1400] shadow-sm" : "text-white/60 hover:text-white"}`}
         >
           Entrar
         </button>
         <button
           type="button"
           onClick={() => changeMode("signup")}
-          className={`rounded-lg px-4 py-2.5 transition ${isSignup ? "bg-white text-[#39274c] shadow-sm" : "text-[#81788a] hover:text-[#39274c]"}`}
+          className={`rounded-lg px-4 py-2.5 transition ${isSignup ? "bg-[#ff7a1a] text-[#2a1400] shadow-sm" : "text-white/60 hover:text-white"}`}
         >
           Criar conta
         </button>
@@ -177,7 +177,7 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
                 type="button"
                 aria-label={passwordVisible ? "Ocultar senha" : "Mostrar senha"}
                 onClick={() => setPasswordVisible(!passwordVisible)}
-                className="rounded-md p-1 text-[#93899d] hover:text-[#542990]"
+                className="rounded-md p-1 text-white/50 hover:text-[#ffb27a]"
               >
                 {passwordVisible ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
@@ -210,7 +210,7 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
               type="button"
               aria-label={passwordVisible ? "Ocultar senha" : "Mostrar senha"}
               onClick={() => setPasswordVisible(!passwordVisible)}
-              className="rounded-md p-1 text-[#93899d] hover:text-[#542990]"
+              className="rounded-md p-1 text-white/50 hover:text-[#ffb27a]"
             >
               {passwordVisible ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
@@ -220,7 +220,7 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
         {message && (
           <p
             role="status"
-            className="rounded-xl border border-[#e8d9f7] bg-[#f7f0ff] px-4 py-3 text-xs leading-5 text-[#5a347f]"
+            className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs leading-5 text-white/75"
           >
             {message}
           </p>
@@ -229,7 +229,7 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
         <button
           type="submit"
           disabled={!supabase || isSubmitting}
-          className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7832cf] to-[#6322b4] px-5 text-sm font-bold text-white shadow-lg shadow-purple-900/15 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-purple-900/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+          className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ff7a1a] px-5 text-sm font-bold text-[#2a1400] shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
         >
           {isSubmitting
             ? "Aguarde..."
@@ -245,7 +245,7 @@ export function AuthForm({ supabase, onAuthenticated }: AuthFormProps) {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-xs leading-5 text-[#9a91a2]">
+      <p className="mt-6 text-center text-xs leading-5 text-white/45">
         Seus dados de acesso são protegidos e usados somente para manter sua
         conta.
       </p>
