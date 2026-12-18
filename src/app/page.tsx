@@ -115,7 +115,7 @@ export default function Home() {
                 className={`np-float overflow-hidden rounded-3xl border border-white/15 shadow-2xl shadow-black/40 ${index % 2 === 0 ? "mt-10" : ""}`}
                 style={{ ["--r" as string]: index % 2 === 0 ? "2deg" : "-2deg", animationDelay: `${(index + 1) * 0.9}s` }}
               >
-                <div className="aspect-[4/5] bg-cover bg-center" style={{ backgroundImage: `url("${niche.image}")` }} />
+                <div className="h-full min-h-[280px] bg-cover bg-[position:center_top]" style={{ backgroundImage: `url("${niche.image}")` }} />
               </div>
             ))}
           </div>
@@ -164,7 +164,7 @@ export default function Home() {
               className="relative min-h-44 overflow-hidden rounded-3xl border border-white/10 bg-cover bg-center p-5"
               style={{ backgroundImage: `url("${item.image}")` }}
             >
-              <span className="absolute inset-0 bg-gradient-to-t from-[#150c20]/95 via-[#150c20]/45 to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#150c20]/95 via-[#150c20]/55 to-transparent" />
               <span className="relative flex min-h-32 flex-col justify-end">
                 <h3 className="text-lg font-extrabold">{item.date}</h3>
                 <p className="mt-1.5 text-sm leading-6 text-white/80">{item.text}</p>
@@ -195,8 +195,8 @@ export default function Home() {
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
           {niches.map((niche) => (
             <article key={niche.name} className="group relative overflow-hidden rounded-3xl border border-white/10">
-              <div role="img" aria-label={`Design para ${niche.name}`} className="aspect-[4/5] bg-cover bg-center transition duration-500 group-hover:scale-105" style={{ backgroundImage: `linear-gradient(180deg,transparent 45%,rgba(23,11,36,.85)),url("${niche.image}")` }} />
-              <h3 className="absolute bottom-4 left-4 text-base font-extrabold sm:text-lg">{niche.name}</h3>
+              <div role="img" aria-label={`Design para ${niche.name}`} className="aspect-[4/5] bg-cover bg-[position:center_top] transition duration-500 group-hover:scale-105" style={{ backgroundImage: `linear-gradient(180deg,transparent 55%,rgba(23,11,36,.75)),url("${niche.image}")` }} />
+              <h3 className="absolute bottom-4 left-4 rounded-full bg-[#170b24]/75 px-3.5 py-1.5 text-sm font-extrabold backdrop-blur-md sm:text-base">{niche.name}</h3>
             </article>
           ))}
         </div>
@@ -230,7 +230,7 @@ export default function Home() {
               <li>✓ Coleções de datas comemorativas</li>
               <li>✓ Cancele quando quiser</li>
             </ul>
-            <Link href="/assinar?plano=mensal" className="mt-8 flex justify-center rounded-2xl border border-white/20 px-6 py-3.5 font-extrabold transition hover:bg-white/10">Assinar o mensal</Link>
+            <a href="https://pay.kiwify.com.br/sN0Quqg" className="mt-8 flex justify-center rounded-2xl border border-white/20 px-6 py-3.5 font-extrabold transition hover:bg-white/10">Assinar o mensal</a>
           </article>
           <article className="relative rounded-3xl border border-[#ff7a1a]/50 bg-gradient-to-br from-[#ff7a1a]/15 to-white/[0.04] p-7">
             <span className="absolute -top-3 right-6 rounded-full bg-[#ff7a1a] px-3 py-1 text-xs font-extrabold text-[#2a1400]">Mais escolhido</span>
@@ -244,7 +244,7 @@ export default function Home() {
               <li>✓ Todas as coleções do ano: Natal, Carnaval, Dia das Mães…</li>
               <li>✓ Cancele quando quiser</li>
             </ul>
-            <Link href="/assinar?plano=anual" className="mt-8 flex justify-center rounded-2xl bg-[#ff7a1a] px-6 py-3.5 font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">Assinar o anual</Link>
+            <a href="https://pay.kiwify.com.br/mGMpbCy" className="mt-8 flex justify-center rounded-2xl bg-[#ff7a1a] px-6 py-3.5 font-extrabold text-[#2a1400] shadow-lg shadow-[#ff7a1a]/25 transition hover:brightness-110">Assinar o anual</a>
           </article>
         </div>
         <p className="mt-6 text-center text-sm text-white/50">Pagamento no Pix ou cartão · Acesso liberado na hora · 7 dias de garantia</p>
