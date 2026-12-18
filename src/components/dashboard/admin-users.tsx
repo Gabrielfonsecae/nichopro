@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UserEditor } from "@/components/dashboard/user-editor";
+import { ConfirmationModal } from "@/components/ui/confirmation-modal";
 import type {
   AccessStatus,
   DashboardUser,
@@ -42,6 +43,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
   const [editingUser, setEditingUser] = useState<DashboardUser | null>(null);
   const [creating, setCreating] = useState(false);
   const [busyUserId, setBusyUserId] = useState("");
+  const [userToDelete, setUserToDelete] = useState<DashboardUser | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const pageSize = 25;
@@ -70,7 +72,10 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
         body: body ? JSON.stringify(body) : undefined,
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Não foi possível completar a operação.");
+      if (!response.ok)
+        throw new Error(
+          result.error ?? "Não foi possível completar a operação.",
+        );
       return result;
     },
     [getAccessToken, pageSize],
@@ -89,7 +94,11 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
       setUsers(result.users as DashboardUser[]);
       setTotalCount((result as { totalCount?: number }).totalCount ?? 0);
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Não foi possível carregar usuários.");
+      setError(
+        loadError instanceof Error
+          ? loadError.message
+          : "Não foi possível carregar usuários.",
+      );
     } finally {
       setLoading(false);
     }
@@ -156,31 +165,43 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
         ),
       );
     } catch (updateError) {
-      setError(updateError instanceof Error ? updateError.message : "Não foi possível atualizar.");
+      setError(
+        updateError instanceof Error
+          ? updateError.message
+          : "Não foi possível atualizar.",
+      );
     } finally {
       setBusyUserId("");
     }
   }
 
-  async function deleteUser(user: DashboardUser) {
-    if (!window.confirm(`Excluir a conta de ${user.full_name} (${user.email})?`)) return;
+  async function deleteUser() {
+    const user = userToDelete;
+    if (!user) return;
     setBusyUserId(user.id);
     setError("");
     try {
       await request("DELETE", { id: user.id });
       setUsers((current) => current.filter((item) => item.id !== user.id));
+      setUserToDelete(null);
     } catch (deleteError) {
-      setError(deleteError instanceof Error ? deleteError.message : "Não foi possível excluir.");
+      setError(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Não foi possível excluir.",
+      );
     } finally {
       setBusyUserId("");
     }
   }
 
   const pendingCount = users.filter(
-    (user) => user.access_status === "pending" || user.payment_status === "pending",
+    (user) =>
+      user.access_status === "pending" || user.payment_status === "pending",
   ).length;
   const approvedCount = users.filter(
-    (user) => user.access_status === "approved" && user.payment_status === "paid",
+    (user) =>
+      user.access_status === "approved" && user.payment_status === "paid",
   ).length;
 
   return (
@@ -210,9 +231,21 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
       </div>
 
       <div className="mb-5 grid gap-3 sm:grid-cols-3">
-        <SummaryCard label="Total de contas" value={users.length} icon={UserRound} />
-        <SummaryCard label="Aguardando liberação" value={pendingCount} icon={Clock3} />
-        <SummaryCard label="Acesso ativo" value={approvedCount} icon={ShieldCheck} />
+        <SummaryCard
+          label="Total de contas"
+          value={users.length}
+          icon={UserRound}
+        />
+        <SummaryCard
+          label="Aguardando liberação"
+          value={pendingCount}
+          icon={Clock3}
+        />
+        <SummaryCard
+          label="Acesso ativo"
+          value={approvedCount}
+          icon={ShieldCheck}
+        />
       </div>
 
       <div className="rounded-2xl border border-[#ece6f0] bg-white p-4 shadow-sm sm:p-5">
@@ -245,15 +278,22 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
         </div>
 
         {error && (
-          <p role="alert" className="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-xs text-rose-700">
+          <p
+            role="alert"
+            className="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-xs text-rose-700"
+          >
             {error}
           </p>
         )}
 
         {loading ? (
-          <p className="py-12 text-center text-sm text-[#81788a]">Carregando usuários...</p>
+          <p className="py-12 text-center text-sm text-[#81788a]">
+            Carregando usuários...
+          </p>
         ) : visibleUsers.length === 0 ? (
-          <p className="py-12 text-center text-sm text-[#81788a]">Nenhum usuário encontrado.</p>
+          <p className="py-12 text-center text-sm text-[#81788a]">
+            Nenhum usuário encontrado.
+          </p>
         ) : (
           <div className="space-y-3">
             {visibleUsers.map((user) => (
@@ -270,9 +310,13 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       <span className="block truncate text-sm font-bold text-[#30253b]">
                         {user.full_name || "Sem nome"}
                       </span>
-                      <span className="block truncate text-xs text-[#81788a]">{user.email}</span>
+                      <span className="block truncate text-xs text-[#81788a]">
+                        {user.email}
+                      </span>
                     </span>
-                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${user.role === "admin" ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-slate-700"}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${user.role === "admin" ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-slate-700"}`}
+                    >
                       {user.role === "admin" ? "ADMIN" : "USUÁRIO"}
                     </span>
                   </div>
@@ -290,7 +334,7 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => void deleteUser(user)}
+                      onClick={() => setUserToDelete(user)}
                       disabled={busyUserId === user.id}
                       aria-label={`Excluir ${user.full_name}`}
                       className="rounded-lg p-2 text-[#9b5361] hover:bg-rose-50 disabled:opacity-50"
@@ -307,7 +351,11 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       value={user.access_status}
                       disabled={busyUserId === user.id}
                       onChange={(event) =>
-                        void updateStatus(user, "accessStatus", event.target.value as AccessStatus)
+                        void updateStatus(
+                          user,
+                          "accessStatus",
+                          event.target.value as AccessStatus,
+                        )
                       }
                       className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#ff7a1a]"
                     >
@@ -322,7 +370,11 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                       value={user.payment_status}
                       disabled={busyUserId === user.id}
                       onChange={(event) =>
-                        void updateStatus(user, "paymentStatus", event.target.value as PaymentStatus)
+                        void updateStatus(
+                          user,
+                          "paymentStatus",
+                          event.target.value as PaymentStatus,
+                        )
                       }
                       className="mt-1.5 h-9 w-full rounded-lg border border-[#e7e2eb] bg-white px-2.5 text-xs font-semibold text-[#4c4356] outline-none focus:border-[#ff7a1a]"
                     >
@@ -331,43 +383,59 @@ export function AdminUsers({ getAccessToken }: AdminUsersProps) {
                     </select>
                   </label>
                 </div>
-                {user.access_status === "approved" && user.payment_status === "paid" && (
-                  <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
-                    <Check size={14} /> Acesso liberado à biblioteca
-                  </p>
-                )}
+                {user.access_status === "approved" &&
+                  user.payment_status === "paid" && (
+                    <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                      <Check size={14} /> Acesso liberado à biblioteca
+                    </p>
+                  )}
               </article>
             ))}
           </div>
         )}
       </div>
 
-        {totalCount > 0 && (
-          <nav
-            aria-label="Paginação de usuários"
-            className="mt-6 flex items-center justify-center gap-3"
+      {totalCount > 0 && (
+        <nav
+          aria-label="Paginação de usuários"
+          className="mt-6 flex items-center justify-center gap-3"
+        >
+          <button
+            type="button"
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(currentPage - 1)}
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
           >
-            <button
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage(currentPage - 1)}
-              className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
-            >
-              <ChevronLeft size={15} /> Anterior
-            </button>
-            <span className="text-xs text-[#81788a]" aria-live="polite">
-              Página {currentPage} de {Math.max(1, Math.ceil(totalCount / pageSize))}
-            </span>
-            <button
-              type="button"
-              disabled={currentPage * pageSize >= totalCount}
-              onClick={() => setCurrentPage(currentPage + 1)}
-              className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
-            >
-              Próxima <ChevronRight size={15} />
-            </button>
-          </nav>
-        )}
+            <ChevronLeft size={15} /> Anterior
+          </button>
+          <span className="text-xs text-[#81788a]" aria-live="polite">
+            Página {currentPage} de{" "}
+            {Math.max(1, Math.ceil(totalCount / pageSize))}
+          </span>
+          <button
+            type="button"
+            disabled={currentPage * pageSize >= totalCount}
+            onClick={() => setCurrentPage(currentPage + 1)}
+            className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e7e2eb] bg-white px-3 text-xs font-semibold text-[#5b5065] disabled:opacity-40"
+          >
+            Próxima <ChevronRight size={15} />
+          </button>
+        </nav>
+      )}
+
+      <ConfirmationModal
+        isOpen={Boolean(userToDelete)}
+        title="Excluir usuário?"
+        text={
+          userToDelete
+            ? `A conta de ${userToDelete.full_name || userToDelete.email} será excluída permanentemente. Essa ação não pode ser desfeita.`
+            : ""
+        }
+        confirmText="Excluir usuário"
+        isConfirming={Boolean(userToDelete && busyUserId === userToDelete.id)}
+        onClose={() => setUserToDelete(null)}
+        onConfirm={() => void deleteUser()}
+      />
 
       {(creating || editingUser) && (
         <UserEditor
@@ -399,7 +467,9 @@ function SummaryCard({
         <Icon size={18} />
       </span>
       <span>
-        <span className="block text-xl font-extrabold text-[#30253b]">{value}</span>
+        <span className="block text-xl font-extrabold text-[#30253b]">
+          {value}
+        </span>
         <span className="block text-[11px] text-[#81788a]">{label}</span>
       </span>
     </div>

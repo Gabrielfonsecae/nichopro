@@ -20,10 +20,10 @@ export function HomeOverview({
 }: HomeOverviewProps) {
   return (
     <div>
-      <section className="relative overflow-hidden rounded-[26px] bg-[#170b24] p-6 text-white sm:p-9 lg:p-11">
+      <section className="relative overflow-hidden rounded-[26px] bg-[#24152f] p-6 text-white sm:p-9 lg:p-11">
         <div className="absolute -right-10 -top-20 size-72 rounded-full bg-[#ff7a1a]/30 blur-3xl" />
         <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-[#ffb27a]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-orange-100">
             <Sparkles size={13} /> BIBLIOTECA NICHOPRO
           </span>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[42px]">
@@ -36,7 +36,7 @@ export function HomeOverview({
           <button
             type="button"
             onClick={onExploreNiches}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[#ff7a1a] px-4 text-xs font-black text-[#2a1400] transition hover:bg-[#ffb27a]"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-xs font-bold text-[#e8660d] transition hover:bg-orange-50"
           >
             <Search size={15} /> Explorar nichos <ArrowRight size={15} />
           </button>
@@ -76,7 +76,7 @@ export function HomeOverview({
                   className="group relative block h-36 w-full overflow-hidden text-left text-white"
                   style={{
                     backgroundImage: `linear-gradient(90deg,rgba(18,12,25,.86),rgba(18,12,25,.2)),url("${niche.cover_image_url}")`,
-                    backgroundPosition: "center",
+                    backgroundPosition: "center top",
                     backgroundSize: "cover",
                   }}
                 >

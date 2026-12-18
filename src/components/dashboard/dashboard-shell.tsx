@@ -77,12 +77,12 @@ export function DashboardShell({
     <div className="min-h-screen bg-[#f7f5fa] lg:flex">
       <aside className="fixed inset-y-0 left-0 z-30 hidden h-screen w-[248px] flex-col overflow-y-auto bg-[#1a1025] text-white lg:flex">
         <div className="flex h-[78px] items-center gap-3 border-b border-white/10 px-6">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#a66aff] to-[#6722c7]">
+          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#ff7a1a] to-[#e8660d]">
             <Layers3 size={22} />
           </span>
           <span>
-            <span className="block text-lg font-extrabold tracking-tight">NichoPro</span>
-            <span className="block text-[10px] text-white/55">Prompts · Serviços · Soluções</span>
+            <span className="block text-[22px] font-black leading-6 tracking-tight"><span className="text-[#fff7ea]">Nicho</span><span className="text-[#ff7a1a]">Pro</span></span>
+            <span className="block text-[10px] text-white/55">Sua foto. Design nível agência.</span>
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export function DashboardShell({
               key={name}
               type="button"
               onClick={() => navigate(action)}
-              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === action ? "bg-gradient-to-r from-[#7832cf] to-[#5720a1] font-semibold text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
+              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === action ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
             >
               <Icon size={18} />
               {name}
@@ -102,7 +102,7 @@ export function DashboardShell({
             <button
               type="button"
               onClick={() => navigate("users")}
-              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === "users" ? "bg-gradient-to-r from-[#7832cf] to-[#5720a1] font-semibold text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
+              className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${section === "users" ? "bg-[#ff7a1a] font-bold text-[#2a1400]" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
             >
               <Users size={18} />
               Administração
