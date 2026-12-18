@@ -17,6 +17,7 @@ const emptyForm: PromptInput = {
   title: "",
   description: "",
   image_url: "",
+  video_url: "",
   prompt_text: "",
   category: "Todos",
   is_published: true,
@@ -30,6 +31,7 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
           title: prompt.title,
           description: prompt.description,
           image_url: prompt.image_url,
+          video_url: prompt.video_url ?? "",
           prompt_text: prompt.prompt_text,
           category: prompt.category,
           is_published: prompt.is_published,
@@ -48,7 +50,10 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
     setError("");
     setSaving(true);
     try {
-      await onSave(form, prompt?.id);
+      await onSave(
+        { ...form, video_url: form.video_url?.trim() ? form.video_url.trim() : null },
+        prompt?.id,
+      );
       onClose();
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Não foi possível salvar o card.");
@@ -145,6 +150,33 @@ export function PromptEditor({ subniches, prompt, onClose, onSave }: PromptEdito
               className={inputClass}
             />
           </label>
+
+          <label className="block text-xs font-semibold text-[#4c4356]">
+            Vídeo de resultado (URL) — opcional
+            <input
+              type="url"
+              value={form.video_url ?? ""}
+              onChange={(event) => update("video_url", event.target.value)}
+              placeholder="https://.../video.mp4"
+              className={inputClass}
+            />
+            <span className="mt-1.5 block text-[11px] font-normal leading-4 text-[#81788a]">
+              Com vídeo preenchido, o card aparece também na seção Vídeos, com
+              o vídeo como amostra. Sem vídeo, fica só na biblioteca de imagens.
+            </span>
+          </label>
+          {form.video_url?.trim() && (
+            <div className="mx-auto aspect-[9/16] max-h-72 overflow-hidden rounded-2xl bg-[#170b24]">
+              <video
+                src={form.video_url.trim()}
+                controls
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-xs font-semibold text-[#4c4356]">

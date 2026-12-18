@@ -42,6 +42,7 @@ export type Prompt = {
   title: string;
   description: string;
   image_url: string;
+  video_url?: string | null;
   prompt_text: string;
   category: string;
   is_published: boolean;
@@ -76,10 +77,14 @@ export type FeedCollectionInput = Pick<
   "name" | "description" | "cover_image_url" | "is_published"
 >;
 
+
+
+
 export type DashboardSection =
   | "home"
   | "niches"
   | "feed"
+  | "videos"
   | "library"
   | "favorites"
   | "account"

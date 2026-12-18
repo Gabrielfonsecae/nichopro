@@ -10,6 +10,8 @@ import { FeedCollections } from "@/components/dashboard/feed-collections";
 import { HomeOverview } from "@/components/dashboard/home-overview";
 import { NicheExplorer } from "@/components/dashboard/niche-explorer";
 import { PromptLibrary } from "@/components/dashboard/prompt-library";
+import { VideoLibrary } from "@/components/dashboard/video-library";
+import { ConfirmationModal } from "@/components/ui/confirmation-modal";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type {
   DashboardSection,
@@ -50,6 +52,8 @@ export function DashboardScreen() {
   const [section, setSection] = useState<DashboardSection>("home");
   const [selectedSubnicheId, setSelectedSubnicheId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [promptToDelete, setPromptToDelete] = useState<Prompt | null>(null);
+  const [isDeletingPrompt, setIsDeletingPrompt] = useState(false);
   const [error, setError] = useState("");
 
   const loadDashboard = useCallback(async () => {
@@ -64,8 +68,10 @@ export function DashboardScreen() {
       error: sessionError,
     } = await supabase.auth.getSession();
     if (sessionError) {
-      setError("Não foi possível validar sua sessão.");
-      setLoading(false);
+      // Se a sessão expirou ou é inválida, redireciona para login automaticamente
+      // em vez de mostrar erro e exigir retry manual
+      router.replace("/");
+      setAuthUser(null);
       return;
     }
     if (!session?.user) {
@@ -422,9 +428,10 @@ export function DashboardScreen() {
     setFavoritesError("");
   }
 
-  async function deletePrompt(prompt: Prompt) {
-    if (!supabase || profile?.role !== "admin") return;
-    if (!window.confirm(`Excluir o card “${prompt.title}”?`)) return;
+  async function deletePrompt() {
+    const prompt = promptToDelete;
+    if (!supabase || profile?.role !== "admin" || !prompt) return;
+    setIsDeletingPrompt(true);
     const { data, error: deleteError } = await supabase
       .from("prompts")
       .delete()
@@ -435,8 +442,10 @@ export function DashboardScreen() {
       setError("Não foi possível excluir o card. Tente novamente.");
       return;
     }
+    setIsDeletingPrompt(false);
     setPrompts((current) => current.filter((item) => item.id !== prompt.id));
     setFavorites((current) => current.filter((id) => id !== prompt.id));
+    setPromptToDelete(null);
   }
 
   async function saveAccountName(name: string) {
@@ -615,6 +624,16 @@ export function DashboardScreen() {
         onSaveCollectionPrompts={saveFeedCollectionPrompts}
       />
     );
+  } else if (section === "videos") {
+    content = (
+      <VideoLibrary
+        niches={niches}
+        subniches={subniches}
+        prompts={prompts}
+        favorites={favorites}
+        onToggleFavorite={(promptId) => void toggleFavorite(promptId)}
+      />
+    );
   } else if (section === "favorites" && favoritesError) {
     content = (
       <section className="mx-auto max-w-2xl rounded-3xl border border-amber-200 bg-white p-6 text-center shadow-sm sm:p-9">
@@ -644,7 +663,7 @@ export function DashboardScreen() {
         initialNicheId={section === "library" ? selectedSubniche?.niche_id ?? null : null}
         initialSubnicheId={section === "library" ? selectedSubniche?.id ?? null : null}
         onSave={savePrompt}
-        onDelete={(prompt) => void deletePrompt(prompt)}
+        onDelete={setPromptToDelete}
         onToggleFavorite={(promptId) => void toggleFavorite(promptId)}
       />
     );
@@ -669,6 +688,15 @@ export function DashboardScreen() {
         </p>
       )}
       {content}
+      <ConfirmationModal
+        isOpen={Boolean(promptToDelete)}
+        title="Excluir card?"
+        text={promptToDelete ? `O card “${promptToDelete.title}” será excluído permanentemente. Essa ação não pode ser desfeita.` : ""}
+        confirmText="Excluir card"
+        isConfirming={isDeletingPrompt}
+        onClose={() => setPromptToDelete(null)}
+        onConfirm={() => void deletePrompt()}
+      />
     </DashboardShell>
   );
 }
